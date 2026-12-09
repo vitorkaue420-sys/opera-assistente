@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131b">
+<title>OPERA</title>
+<style>
+:root{--bg:#0c0f16;--panel:#151a25;--panel2:#1b2230;--line:#2a3344;--txt:#f3f5fa;--muted:#9aa6ba;--lime:#c6f36b;--red:#ff7474;--blue:#86b7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#25334a 0,transparent 34%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 20px 16px;max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;letter-spacing:4px;font-size:25px}.logo span{color:var(--lime)}.tag{font-size:11px;color:var(--muted);letter-spacing:1.5px}
+main{max-width:760px;margin:auto;padding:0 16px 100px}.hero{padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#1c2635,#141923);margin:4px 0 18px}
+.eyebrow{color:var(--lime);font-size:11px;letter-spacing:1.7px;font-weight:800}.hero h1{font-size:28px;line-height:1.1;margin:9px 0}.hero p{color:var(--muted);margin:0;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}.tile{min-height:116px;text-align:left;color:var(--txt);cursor:pointer}.tile b{display:block;font-size:16px;margin:9px 0 4px}.tile small{color:var(--muted);line-height:1.4}.ico{font-size:21px}
+.section{margin:22px 0 11px;font-size:12px;color:var(--muted);letter-spacing:1.5px;font-weight:800}
+.card{margin-bottom:12px}.card h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}input,select,textarea{width:100%;background:#0d121b;color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--lime)}
+button.action{border:0;border-radius:11px;background:var(--lime);color:#141a11;font-weight:800;padding:12px 15px;margin-top:12px;cursor:pointer;width:100%}
+.result{background:#0d121b;border:1px solid var(--line);padding:13px;border-radius:12px;margin-top:12px;line-height:1.5}.green{color:var(--lime)}.red{color:var(--red)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#10141deF;border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:9px max(8px,env(safe-area-inset-left)) calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
+nav button{background:transparent;color:var(--muted);border:0;padding:9px 12px;border-radius:10px;font-size:11px;cursor:pointer}nav button.active{background:var(--panel2);color:var(--lime)}
+.page{display:none}.page.active{display:block}.chat{display:flex;gap:8px}.chat input{flex:1}.chat button{width:auto;min-width:76px;margin:0}
+.bubble{padding:13px;border-radius:14px;background:#202a39;margin:10px 0;line-height:1.5}.bubble.user{background:#28351d;margin-left:30px}
+.stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}.stat:last-child{border:0}
+footer{text-align:center;color:#718096;font-size:11px;padding:20px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div><div class="logo">OP<span>E</span>RA</div><div class="tag">CENTRAL DE ESTRATÉGIA</div></div><div class="tag">V 0.1</div></header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><div class="eyebrow">PAINEL PRINCIPAL</div><h1>Pense antes de agir.</h1><p>Um centro de análise para operações, matemática e jogos. Decisão fria, risco calculado.</p></div>
+ <div class="section">FERRAMENTAS</div>
+ <div class="grid">
+  <button class="tile" onclick="show('assistant')"><span class="ico">◈</span><b>Assistente</b><small>Converse e organize suas ideias.</small></button>
+  <button class="tile" onclick="show('bitcoin')"><span class="ico">₿</span><b>Bitcoin</b><small>Simule lucro, prejuízo e variação.</small></button>
+  <button class="tile" onclick="show('math')"><span class="ico">∑</span><b>Matemática</b><small>Porcentagem e cálculos rápidos.</small></button>
+  <button class="tile" onclick="show('games')"><span class="ico">♠</span><b>Cartas e jogos</b><small>Probabilidade e estratégia.</small></button>
+ </div>
+ <div class="section">REGRA DO OPERA</div><div class="card"><h2>Não confunda chance com certeza.</h2><p class="muted">Nenhum cálculo prevê o próximo resultado de roleta, Tigrinho ou outros jogos aleatórios. O app ajuda a entender números e limites, não promete ganhos.</p></div>
+</section>
+<section id="assistant" class="page">
+ <div class="section">ASSISTENTE OPERA</div><div class="card"><h2>Direto ao ponto.</h2><p class="muted">Pergunte sobre cálculos, risco, Bitcoin ou probabilidade. Esta versão responde com orientações básicas, sem conexão a dados ao vivo.</p>
+ <div id="chatlog"><div class="bubble">Sou o OPERA. Traga os números. Eu ajudo a analisar, mas não vou inventar certeza onde só existe risco.</div></div>
+ <label for="ask">Sua pergunta</label><div class="chat"><input id="ask" placeholder="Ex.: investi 500 e subiu 8%"><button class="action" onclick="askOpera()">Enviar</button></div></div>
+</section>
+<section id="bitcoin" class="page">
+ <div class="section">SIMULADOR DE BITCOIN</div><div class="card"><h2>Quanto sua posição pode variar?</h2><p class="muted">Simulação simples, sem taxas, impostos ou alavancagem.</p>
+ <label>Valor investido (R$)</label><input id="invest" type="number" min="0" value="500">
+ <label>Variação do Bitcoin (%)</label><input id="change" type="number" value="8" step="0.1">
+ <button class="action" onclick="calcBitcoin()">Calcular cenário</button><div id="btcresult" class="result">Informe os valores e calcule.</div></div>
+</section>
+<section id="math" class="page">
+ <div class="section">MATEMÁTICA RÁPIDA</div><div class="card"><h2>Porcentagem</h2><label>Valor (R$ ou número)</label><input id="base" type="number" value="100"><label>Porcentagem (%)</label><input id="percent" type="number" value="15" step="0.1"><button class="action" onclick="calcPercent()">Calcular</button><div id="mathresult" class="result">O resultado aparece aqui.</div></div>
+ <div class="card"><h2>Multiplicação</h2><label>Primeiro número</label><input id="n1" type="number" value="7"><label>Segundo número</label><input id="n2" type="number" value="8"><button class="action" onclick="multiply()">Multiplicar</button><div id="multresult" class="result">Vamos calcular.</div></div>
+</section>
+<section id="games" class="page">
+ <div class="section">CARTAS, PROBABILIDADE E RISCO</div><div class="card"><h2>Chance em eventos independentes</h2><p class="muted">Se uma chance é de 1 em N por tentativa, qual a chance de acontecer ao menos uma vez em várias tentativas?</p>
+ <label>Chance por tentativa (1 em)</label><input id="odds" type="number" min="1" value="10"><label>Número de tentativas</label><input id="tries" type="number" min="1" value="5"><button class="action" onclick="calcOdds()">Calcular probabilidade</button><div id="oddsresult" class="result">Faça uma simulação matemática.</div></div>
+ <div class="card"><h2>Controle de limite</h2><p class="muted">Defina um valor máximo que aceita perder. O limite não aumenta suas chances de ganhar.</p><label>Limite de perda (R$)</label><input id="limit" type="number" min="0" value="50"><div class="result">Regra: ao atingir <b id="limitshow">R$ 50,00</b>, pare. Não tente recuperar perdas.</div></div>
+</section>
+<footer>OPERA • Ferramenta educativa. Não é recomendação financeira nem previsão de resultados.</footer>
+</main>
+<nav><button class="active" data-page="home" onclick="show('home')">⌂<br>Início</button><button data-page="assistant" onclick="show('assistant')">◈<br>Assistente</button><button data-page="bitcoin" onclick="show('bitcoin')">₿<br>Bitcoin</button><button data-page="math" onclick="show('math')">∑<br>Matemática</button><button data-page="games" onclick="show('games')">♠<br>Jogos</button></nav>
+<script>
+const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+function calcBitcoin(){let v=+document.getElementById('invest').value,p=+document.getElementById('change').value;if(v<0||!isFinite(v)||!isFinite(p))return;let d=v*p/100;document.getElementById('btcresult').innerHTML=`Variação: <b class="${d>=0?'green':'red'}">${money(d)}</b><br>Valor estimado: <b>${money(v+d)}</b><br><span class="muted">Se cair ${Math.abs(p)}%, o efeito é o inverso. Simulação sem custos.</span>`}
+function calcPercent(){let v=+base.value,p=+percent.value;mathresult.innerHTML=`${p}% de ${v} = <b class="green">${(v*p/100).toLocaleString('pt-BR')}</b>`}
+function multiply(){multresult.innerHTML=`${n1.value} × ${n2.value} = <b class="green">${(+n1.value)*(+n2.value)}</b>`}
+function calcOdds(){let n=+odds.value,t=+tries.value;if(n<1||t<1)return;let chance=(1-Math.pow(1-1/n,t))*100;oddsresult.innerHTML=`Chance acumulada: <b class="green">${chance.toLocaleString('pt-BR',{maximumFractionDigits:2})}%</b><br>Chance de não acontecer: ${(100-chance).toLocaleString('pt-BR',{maximumFractionDigits:2})}%<br><span class="muted">Válido apenas se as tentativas forem independentes e a chance real for mesmo 1 em ${n}.</span>`}
+limit.addEventListener('input',()=>limitshow.textContent=money(+limit.value||0));
+function askOpera(){let input=document.getElementById('ask'),q=input.value.trim();if(!q)return;let log=document.getElementById('chatlog');log.innerHTML+=`<div class="bubble user">${escapeHtml(q)}</div>`;let s=q.toLowerCase(),a='Consigo ajudar com a conta se você trouxer os valores. Separe o que é fato, o que é hipótese e quanto você pode perder.';if(s.includes('bitcoin')||s.includes('invest')||s.includes('subiu')||s.includes('caiu'))a='Para calcular o resultado, preciso do valor investido e da variação percentual. Lembre: alta passada não garante alta futura, e alavancagem aumenta tanto ganhos quanto perdas.';else if(s.includes('tigrinho')||s.includes('roleta')||s.includes('cassino'))a='Não existe leitura confiável que revele o próximo resultado de um jogo aleatório. Posso calcular probabilidades e ajudar a definir um limite, mas não prever vitória.';else if(s.includes('carta')||s.includes('baralho')||s.includes('21')||s.includes('blackjack'))a='Em jogos de cartas, estratégia depende das regras, cartas visíveis e probabilidades. Diga qual jogo e quais regras estão valendo para analisarmos.';else if(s.includes('%')||s.includes('porcent'))a='Use a ferramenta Matemática para calcular porcentagens. A conta básica é: valor × percentual ÷ 100.';log.innerHTML+=`<div class="bubble">${a}</div>`;input.value='';log.scrollTop=log.scrollHeight}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script>
+</body></html>
